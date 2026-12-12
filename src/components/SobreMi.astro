@@ -21,7 +21,7 @@ const formacion = [
   },
   {
     periodo: '2013 – 2019',
-    titulo: 'Médica Cirujana',
+    titulo: 'Médico Cirujano',
     lugar: 'Universidad de Carabobo · Hospital Universitario Dr. Ángel Larralde',
   },
 ];
@@ -73,9 +73,9 @@ const investigacion = [
       <div class="arch arch--on-surface">
         <Photo
           src={fotoSobreMi}
-          widths={[320, 480, 640, 760]}
-          sizes="(min-width: 900px) 380px, 320px"
-          alt="La Dra. Valentina Salas sentada en su escritorio del consultorio, con bata blanca y estetoscopio"
+          widths={[400, 560, 800, 1120]}
+          sizes="(min-width: 900px) 560px, (min-width: 480px) 440px, 92vw"
+          alt="La Dra. Valentina Salas en su escritorio del consultorio, junto a un modelo de glándula tiroides"
         />
       </div>
     </div>
@@ -136,21 +136,21 @@ const investigacion = [
 <style>
   .sobre-mi {
     display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
+    grid-template-columns: 1fr 1fr;
     align-items: start;
     gap: clamp(2rem, 6vw, 6rem);
   }
   .sobre-mi__media {
-    width: min(100%, 380px);
+    width: min(100%, 560px);
     justify-self: center;
     position: sticky;
     top: calc(var(--header-h) + 2rem);
   }
   .sobre-mi__media .arch {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 5 / 4;
   }
   .sobre-mi__media :global(img) {
-    object-position: 56% 30%;
+    object-position: 50% 35%;
   }
   .sobre-mi__bio {
     color: var(--blue);
@@ -242,7 +242,7 @@ const investigacion = [
       grid-template-columns: 1fr;
     }
     .sobre-mi__media {
-      width: min(100%, 320px);
+      width: min(100%, 440px);
       position: static;
     }
   }
