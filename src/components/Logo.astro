@@ -3,15 +3,17 @@
  * Logo de marca. Es para fondos claros: no usarlo sobre --navy.
  * - "header": el icono SVG junto al nombre en texto. El logo completo es apilado
  *   (icono sobre el nombre) y a la altura de un header el texto quedaría ilegible.
- * - "completo": el SVG completo (footer).
+ * - "footer": icono grande + nombre en texto. El SVG completo a ancho de footer
+ *   dejaba el subtítulo en ~3 px, ilegible.
+ * - "completo": el SVG completo (para usos grandes).
  */
 import { logo, site } from '../data/site';
 
 interface Props {
-  variant?: 'header' | 'completo';
+  variant?: 'header' | 'footer' | 'completo';
 }
 const { variant = 'completo' } = Astro.props;
-const iconH = 48;
+const iconH = variant === 'footer' ? 96 : 48;
 const iconW = Math.round((iconH * logo.iconoSize.width) / logo.iconoSize.height);
 const fullW = 150;
 const fullH = Math.round((fullW * logo.completoSize.height) / logo.completoSize.width);
@@ -25,6 +27,11 @@ const fullH = Math.round((fullW * logo.completoSize.height) / logo.completoSize.
         <span class="logo__name">{site.nombre}</span>
         <span class="logo__sub">Endocrinología y Metabolismo</span>
       </span>
+    </span>
+  ) : variant === 'footer' ? (
+    <span class="logo logo--footer">
+      <img class="logo__icon" src={logo.icono} alt={logo.alt} width={iconW} height={iconH} loading="lazy" decoding="async" />
+      <span class="logo__name" aria-hidden="true">{site.nombre}</span>
     </span>
   ) : (
     <img
@@ -51,6 +58,16 @@ const fullH = Math.round((fullW * logo.completoSize.height) / logo.completoSize.
     height: 48px;
     width: auto;
   }
+  .logo--footer {
+    gap: 1rem;
+  }
+  .logo--footer .logo__icon {
+    height: 96px;
+  }
+  .logo--footer .logo__name {
+    font-size: 1.6rem;
+    line-height: 1.15;
+  }
   .logo--completo {
     display: block;
     width: 150px;
@@ -73,13 +90,16 @@ const fullH = Math.round((fullW * logo.completoSize.height) / logo.completoSize.
     color: var(--blue);
   }
   @media (max-width: 480px) {
-    .logo__icon {
+    .logo--header .logo__icon {
       height: 42px;
+    }
+    .logo--footer .logo__icon {
+      height: 80px;
     }
     .logo__sub {
       display: none;
     }
-    .logo__name {
+    .logo--header .logo__name {
       font-size: 1.15rem;
     }
   }

@@ -26,11 +26,13 @@ export const site = {
   /** Formato internacional sin "+" ni espacios (WhatsApp, tel:). */
   telefonoIntl: '584264310551',
   email: 'dra.salasinternista@gmail.com',
-  instagram: 'dra.salasinternista_endocrino',
+  instagram: 'dra.salasendocrino',
   direccion: 'Valencia, Carabobo',
   ciudad: 'Valencia',
   estado: 'Carabobo',
-  horario: '[HORARIO]',
+  horario: 'Lunes a viernes, de 8:00 a. m. a 5:00 p. m.',
+  /** Formato schema.org para el JSON-LD. */
+  horarioSchema: 'Mo-Fr 08:00-17:00',
   anio: '2026',
 };
 
@@ -44,6 +46,6 @@ export const navLinks = [
   { href: '#sobre-mi', label: 'Sobre mí' },
   { href: '#servicios', label: 'Servicios' },
   { href: '#consulta', label: 'Consulta' },
-  { href: '#testimonios', label: 'Testimonios' },
+  // Testimonios oculto por ahora: { href: '#testimonios', label: 'Testimonios' },
   { href: '#contacto', label: 'Contacto' },
 ];
