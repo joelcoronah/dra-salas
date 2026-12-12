@@ -1,18 +1,27 @@
 ---
-import { site } from '../data/site';
+import { site, whatsappOnlineUrl } from '../data/site';
 
 const modalidades = [
   {
     id: 'presencial',
     titulo: 'Presencial',
     detalle: site.direccion,
-    pasos: ['[PASOS]', '[PASOS]', '[PASOS]'],
+    pasos: [
+      'Agenda tu cita por WhatsApp o por teléfono.',
+      'Trae tus exámenes recientes y la lista de medicamentos que tomas.',
+      'Evaluación completa y un plan de tratamiento por escrito.',
+    ],
   },
   {
     id: 'online',
     titulo: 'Online',
     detalle: 'Por videollamada, desde donde estés.',
-    pasos: ['[PASOS]', '[PASOS]', '[PASOS]'],
+    pasos: [
+      'Escríbeme por WhatsApp para elegir fecha y hora.',
+      'Envía tus exámenes antes de la consulta y recibe el enlace de la videollamada.',
+      'Consulta y plan de tratamiento, con seguimiento por WhatsApp.',
+    ],
+    cta: { href: whatsappOnlineUrl, label: 'Agendar consulta online' },
   },
 ];
 ---
@@ -35,6 +44,12 @@ const modalidades = [
                 <li>{p}</li>
               ))}
             </ol>
+            {m.cta && (
+              <a class="btn btn--primary modalidad__cta" href={m.cta.href} target="_blank" rel="noopener">
+                {m.cta.label}
+                <span class="visually-hidden"> por WhatsApp (se abre en una pestaña nueva)</span>
+              </a>
+            )}
           </article>
         ))
       }
@@ -50,6 +65,12 @@ const modalidades = [
   }
   .modalidad {
     padding: clamp(1.75rem, 3vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+  }
+  .modalidad__cta {
+    margin-top: 2rem;
+    align-self: flex-start;
   }
   .modalidad__title {
     font-size: 2.1rem;

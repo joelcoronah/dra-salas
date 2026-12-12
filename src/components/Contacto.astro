@@ -1,5 +1,5 @@
 ---
-import { mapsUrl, site, telUrl } from '../data/site';
+import { instagramUrl, mapsUrl, site, telUrl, whatsappUrl } from '../data/site';
 ---
 
 <section id="contacto" class="section section--alt" aria-labelledby="contacto-titulo">
@@ -19,11 +19,18 @@ import { mapsUrl, site, telUrl } from '../data/site';
         </div>
         <div class="datos__row">
           <dt>Teléfono</dt>
-          <dd><a href={telUrl}>{site.telefono}</a></dd>
+          <dd>
+            <a href={telUrl}>{site.telefono}</a> ·
+            <a href={whatsappUrl} target="_blank" rel="noopener">WhatsApp</a>
+          </dd>
         </div>
         <div class="datos__row">
           <dt>Correo</dt>
           <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+        </div>
+        <div class="datos__row">
+          <dt>Instagram</dt>
+          <dd><a href={instagramUrl} target="_blank" rel="noopener">@{site.instagram}</a></dd>
         </div>
       </dl>
     </div>

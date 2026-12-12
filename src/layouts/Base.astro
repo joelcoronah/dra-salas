@@ -1,10 +1,9 @@
 ---
 import '../styles/global.css';
-import { LOGO_DISPONIBLE, logo, site } from '../data/site';
+import { instagramUrl, logo, site } from '../data/site';
 
 const canonical = site.url;
 const ogImage = `${site.url}${logo.og}`;
-const favicon = LOGO_DISPONIBLE ? logo.icono : '/favicon-placeholder.svg';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -14,14 +13,16 @@ const jsonLd = {
   medicalSpecialty: 'Endocrine',
   image: ogImage,
   url: site.url,
-  telephone: site.telefono,
+  telephone: `+${site.telefonoIntl}`,
   email: site.email,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: site.direccion,
+    addressLocality: site.ciudad,
+    addressRegion: site.estado,
     addressCountry: 'VE',
   },
   openingHours: site.horario,
+  sameAs: [instagramUrl],
   availableService: [
     {
       '@type': 'MedicalProcedure',
@@ -43,7 +44,8 @@ const jsonLd = {
     <title>{site.title}</title>
     <meta name="description" content={site.description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#FBFCFE" />
 
     <meta property="og:type" content="website" />

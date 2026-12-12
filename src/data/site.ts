@@ -3,18 +3,15 @@
  * Todo lo que está entre [CORCHETES] es un placeholder pendiente de contenido real.
  */
 
-/** Cambiar a true cuando los archivos del logo estén en public/brand/. */
-export const LOGO_DISPONIBLE = false;
-
 export const logo = {
   completo: '/brand/logo-valentina-salas.svg',
   icono: '/brand/logo-valentina-salas-icono.svg',
   png: '/brand/logo-transparente-2000.png',
   og: '/brand/logo-instagram-1080.png',
   alt: 'Dra. Valentina Salas · Medicina Interna · Endocrinología y Metabolismo',
-  // Ajustar a la proporción real del viewBox del SVG cuando llegue el archivo.
-  width: 240,
-  height: 72,
+  // Proporciones reales de los viewBox de los SVG.
+  completoSize: { width: 779, height: 730 },
+  iconoSize: { width: 462, height: 525 },
 };
 
 export const site = {
@@ -22,18 +19,26 @@ export const site = {
   especialidad: 'Medicina Interna · Endocrinología y Metabolismo',
   title: 'Dra. Valentina Salas | Endocrinología y Medicina Interna',
   description:
-    'Dra. Valentina Salas, médica internista y endocrinóloga. Consulta presencial y online para tiroides, diabetes, metabolismo, SOP y obesidad.',
+    'Dra. Valentina Salas, médica internista y endocrinóloga en Valencia, Carabobo. Consulta presencial y online para tiroides, diabetes, metabolismo, SOMP y obesidad.',
   url: '[URL]',
-  telefono: '[TELÉFONO]',
-  email: '[EMAIL]',
-  direccion: '[DIRECCIÓN]',
+  /** Formato visible. */
+  telefono: '0426-4310551',
+  /** Formato internacional sin "+" ni espacios (WhatsApp, tel:). */
+  telefonoIntl: '584264310551',
+  email: 'dra.salasinternista@gmail.com',
+  instagram: 'dra.salasinternista_endocrino',
+  direccion: 'Valencia, Carabobo',
+  ciudad: 'Valencia',
+  estado: 'Carabobo',
   horario: '[HORARIO]',
-  anio: '[AÑO]',
+  anio: '2026',
 };
 
-export const whatsappUrl = `https://wa.me/58${site.telefono}?text=Hola%2C%20quiero%20agendar%20una%20cita`;
-export const telUrl = `tel:${site.telefono}`;
-export const mapsUrl = `https://www.google.com/maps?q=${site.direccion}&output=embed`;
+export const whatsappUrl = `https://wa.me/${site.telefonoIntl}?text=Hola%2C%20quiero%20agendar%20una%20cita`;
+export const whatsappOnlineUrl = `https://wa.me/${site.telefonoIntl}?text=Hola%2C%20quiero%20agendar%20una%20consulta%20online`;
+export const telUrl = `tel:+${site.telefonoIntl}`;
+export const instagramUrl = `https://www.instagram.com/${site.instagram}/`;
+export const mapsUrl = `https://www.google.com/maps?q=${encodeURIComponent(site.direccion)}&output=embed`;
 
 export const navLinks = [
   { href: '#sobre-mi', label: 'Sobre mí' },

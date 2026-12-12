@@ -1,40 +1,41 @@
 ---
 /**
- * Logo de marca. Mientras LOGO_DISPONIBLE sea false muestra un placeholder de texto.
- * El logo es para fondos claros: no usarlo sobre --navy.
+ * Logo de marca. Es para fondos claros: no usarlo sobre --navy.
+ * - "header": el icono SVG junto al nombre en texto. El logo completo es apilado
+ *   (icono sobre el nombre) y a la altura de un header el texto quedaría ilegible.
+ * - "completo": el SVG completo (footer).
  */
-import { LOGO_DISPONIBLE, logo, site } from '../data/site';
+import { logo, site } from '../data/site';
 
 interface Props {
-  /** "responsive" = logo completo en desktop e icono en móvil. */
-  variant?: 'completo' | 'responsive';
+  variant?: 'header' | 'completo';
 }
 const { variant = 'completo' } = Astro.props;
+const iconH = 48;
+const iconW = Math.round((iconH * logo.iconoSize.width) / logo.iconoSize.height);
+const fullW = 150;
+const fullH = Math.round((fullW * logo.completoSize.height) / logo.completoSize.width);
 ---
 
 {
-  LOGO_DISPONIBLE ? (
-    <span class:list={['logo', `logo--${variant}`]}>
-      <img
-        class="logo__full"
-        src={logo.completo}
-        alt={logo.alt}
-        width={logo.width}
-        height={logo.height}
-        decoding="async"
-      />
-      {variant === 'responsive' && (
-        <img class="logo__icon" src={logo.icono} alt={logo.alt} width="44" height="44" decoding="async" />
-      )}
-    </span>
-  ) : (
-    <span class:list={['logo', 'logo--texto', `logo--${variant}`]} role="img" aria-label={logo.alt}>
-      <span class="logo__mono" aria-hidden="true">VS</span>
+  variant === 'header' ? (
+    <span class="logo logo--header">
+      <img class="logo__icon" src={logo.icono} alt={logo.alt} width={iconW} height={iconH} decoding="async" />
       <span class="logo__words" aria-hidden="true">
         <span class="logo__name">{site.nombre}</span>
         <span class="logo__sub">Endocrinología y Metabolismo</span>
       </span>
     </span>
+  ) : (
+    <img
+      class="logo logo--completo"
+      src={logo.completo}
+      alt={logo.alt}
+      width={fullW}
+      height={fullH}
+      loading="lazy"
+      decoding="async"
+    />
   )
 }
 
@@ -42,29 +43,18 @@ const { variant = 'completo' } = Astro.props;
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.6rem;
     color: var(--navy);
   }
-  .logo img {
+  .logo__icon {
     display: block;
-    height: 52px;
+    height: 48px;
     width: auto;
   }
-  .logo__icon {
-    display: none !important;
-  }
-  .logo__mono {
-    display: grid;
-    place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
-    border: 1px solid var(--line);
-    border-radius: 999px 999px 0.3rem 0.3rem;
-    background: var(--surface);
-    font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: 1.05rem;
-    letter-spacing: 0.04em;
+  .logo--completo {
+    display: block;
+    width: 150px;
+    height: auto;
   }
   .logo__words {
     display: flex;
@@ -83,16 +73,13 @@ const { variant = 'completo' } = Astro.props;
     color: var(--blue);
   }
   @media (max-width: 480px) {
-    .logo--responsive .logo__full {
+    .logo__icon {
+      height: 42px;
+    }
+    .logo__sub {
       display: none;
     }
-    .logo--responsive .logo__icon {
-      display: block !important;
-    }
-    .logo--responsive .logo__sub {
-      display: none;
-    }
-    .logo--responsive .logo__name {
+    .logo__name {
       font-size: 1.15rem;
     }
   }

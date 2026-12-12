@@ -1,7 +1,6 @@
 ---
 import Photo from './Photo.astro';
-// Sustituir por la foto real (p. ej. ../assets/img/hero.jpg, retrato vertical 4:5).
-import fotoHero from '../assets/img/hero-placeholder.svg';
+import fotoHero from '../assets/img/hero.jpg';
 import { site, whatsappUrl } from '../data/site';
 ---
 
@@ -10,7 +9,10 @@ import { site, whatsappUrl } from '../data/site';
     <div class="hero__text">
       <p class="eyebrow">{site.especialidad}</p>
       <h1 id="hero-titulo" class="hero__title">Dra. Valentina Salas</h1>
-      <p class="hero__lead">[TEXTO HERO]</p>
+      <p class="hero__lead">
+        Médica internista y endocrinóloga en Valencia, Carabobo. Te acompaño a entender y cuidar tu
+        tiroides, tu metabolismo y tu peso, con un plan hecho a tu medida.
+      </p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="#contacto">Agendar cita</a>
         <a class="btn btn--secondary" href={whatsappUrl} target="_blank" rel="noopener">
@@ -24,7 +26,7 @@ import { site, whatsappUrl } from '../data/site';
         <Photo
           src={fotoHero}
           widths={[360, 540, 720, 960]}
-          sizes="(min-width: 900px) 40vw, 85vw"
+          sizes="(min-width: 900px) 440px, 360px"
           alt="Retrato de la Dra. Valentina Salas"
           priority
         />
@@ -65,6 +67,9 @@ import { site, whatsappUrl } from '../data/site';
   }
   .arch--hero {
     aspect-ratio: 4 / 5;
+  }
+  .arch--hero :global(img) {
+    object-position: 50% 20%;
   }
 
   @media (max-width: 899px) {

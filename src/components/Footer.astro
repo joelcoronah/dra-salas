@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { navLinks, site, telUrl } from '../data/site';
+import { instagramUrl, navLinks, site, telUrl } from '../data/site';
 ---
 
 <footer class="site-footer">
@@ -25,6 +25,7 @@ import { navLinks, site, telUrl } from '../data/site';
     <ul class="site-footer__contact">
       <li><a href={telUrl}>{site.telefono}</a></li>
       <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li><a href={instagramUrl} target="_blank" rel="noopener">@{site.instagram}</a></li>
     </ul>
   </div>
 
@@ -63,6 +64,7 @@ import { navLinks, site, telUrl } from '../data/site';
     color: var(--blue);
     text-decoration: none;
     font-size: 0.95rem;
+    overflow-wrap: anywhere;
   }
   .site-footer a:hover {
     color: var(--navy);

@@ -1,12 +1,69 @@
 ---
 import Photo from './Photo.astro';
-// Sustituir por la foto real (p. ej. ../assets/img/sobre-mi.jpg, vertical 4:5).
-import fotoSobreMi from '../assets/img/sobre-mi-placeholder.svg';
+import fotoSobreMi from '../assets/img/sobre-mi.jpg';
 
-const trayectoria = [
-  { etiqueta: 'Formación', texto: '[FORMACIÓN]' },
-  { etiqueta: 'Especialidad', texto: '[ESPECIALIDAD]' },
-  { etiqueta: 'Experiencia', texto: '[EXPERIENCIA]' },
+// Datos tomados del CV.
+const formacion = [
+  {
+    periodo: '2024 – 2026',
+    titulo: 'Especialización en Endocrinología y Metabolismo',
+    lugar: 'Universidad de Carabobo · Ciudad Hospitalaria Dr. Enrique Tejera',
+  },
+  {
+    periodo: '2021 – 2023',
+    titulo: 'Especialista en Medicina Interna',
+    lugar: 'Universidad de Carabobo · Ciudad Hospitalaria Dr. Enrique Tejera',
+  },
+  {
+    periodo: '2020',
+    titulo: 'Curso teórico-práctico de ultrasonido en abdomen',
+    lugar: 'CEDUM',
+  },
+  {
+    periodo: '2013 – 2019',
+    titulo: 'Médica Cirujana',
+    lugar: 'Universidad de Carabobo · Hospital Universitario Dr. Ángel Larralde',
+  },
+];
+
+const experiencia = [
+  { lugar: 'Centro Médico Quirúrgico Sinaí', cargo: 'Endocrinología y Metabolismo', periodo: '2026 – actualidad' },
+  { lugar: 'Clínica Los Colorados', cargo: 'Emergencias y residente de UCI', periodo: '2024 – actualidad' },
+  { lugar: 'Centro Clínico del Norte, Guacara', cargo: 'Medicina Interna', periodo: '2024 – actualidad' },
+  {
+    lugar: 'Consultorio Dra. Rosanmar Sanabria, Ciudad Alianza',
+    cargo: 'Medicina Interna',
+    periodo: '2024 – actualidad',
+  },
+  { lugar: 'Centro de Especialidades Quirúrgicas Guacara', cargo: 'Emergencias', periodo: '2023 – 2024' },
+];
+
+const investigacion = [
+  {
+    anio: '2026',
+    titulo: 'Afección ósea del hiperparatiroidismo',
+    evento: 'Conferencista · I Jornada Músculo Esquelética de la Sociedad Venezolana de Endocrinología y Metabolismo',
+  },
+  {
+    anio: '2026',
+    titulo: 'Obesidad y actividad física en residentes de postgrado',
+    evento: 'XXVII Congreso Venezolano de Endocrinología y Metabolismo',
+  },
+  {
+    anio: '2025',
+    titulo: 'Cáncer papilar de tiroides en paciente con enfermedad de Graves: infrecuente pero no insignificante',
+    evento: 'XXVI Congreso Venezolano de Endocrinología y Metabolismo',
+  },
+  {
+    anio: '2024',
+    titulo: 'Estado nutricional en el adulto mayor con diabetes tipo 2',
+    evento: 'XXV Congreso Venezolano de Endocrinología y Metabolismo',
+  },
+  {
+    anio: '2024',
+    titulo: 'Índices antropométricos como indicadores de riesgo cardiovascular en residentes de postgrado',
+    evento: 'XXIX Congreso Venezolano de Medicina Interna',
+  },
 ];
 ---
 
@@ -16,9 +73,9 @@ const trayectoria = [
       <div class="arch arch--on-surface">
         <Photo
           src={fotoSobreMi}
-          widths={[320, 480, 720]}
-          sizes="(min-width: 900px) 30vw, 80vw"
-          alt="La Dra. Valentina Salas en su consultorio"
+          widths={[320, 480, 640, 760]}
+          sizes="(min-width: 900px) 380px, 320px"
+          alt="La Dra. Valentina Salas en su consultorio, junto a un modelo de glándula tiroides"
         />
       </div>
     </div>
@@ -26,18 +83,52 @@ const trayectoria = [
     <div class="sobre-mi__text">
       <p class="eyebrow">Sobre mí</p>
       <h2 id="sobre-mi-titulo" class="section__title">Trayectoria</h2>
-      <p class="sobre-mi__bio">[TEXTO BIOGRAFÍA]</p>
+      <p class="sobre-mi__bio">
+        Soy médica internista y endocrinóloga, formada en la Universidad de Carabobo y en la Ciudad
+        Hospitalaria Dr. Enrique Tejera. Mi trabajo une la mirada completa de la medicina interna con el
+        detalle de la endocrinología: escucho, explico con calma y armo contigo un plan que puedas sostener.
+      </p>
 
+      <h3 class="sub">Formación</h3>
       <ol class="timeline">
         {
-          trayectoria.map((item) => (
+          formacion.map((f) => (
             <li class="timeline__item">
-              <h3 class="timeline__label">{item.etiqueta}</h3>
-              <p class="timeline__text">{item.texto}</p>
+              <p class="timeline__periodo">{f.periodo}</p>
+              <p class="timeline__titulo">{f.titulo}</p>
+              <p class="timeline__lugar">{f.lugar}</p>
             </li>
           ))
         }
       </ol>
+
+      <h3 class="sub">Experiencia</h3>
+      <ul class="lista">
+        {
+          experiencia.map((e) => (
+            <li>
+              <span class="lista__main">{e.lugar}</span>
+              <span class="lista__meta">
+                {e.cargo} · {e.periodo}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h3 class="sub">Investigación y congresos</h3>
+      <ul class="lista">
+        {
+          investigacion.map((i) => (
+            <li>
+              <span class="lista__main">{i.titulo}</span>
+              <span class="lista__meta">
+                {i.evento} · {i.anio}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 </section>
@@ -46,20 +137,37 @@ const trayectoria = [
   .sobre-mi {
     display: grid;
     grid-template-columns: 0.8fr 1.2fr;
-    align-items: center;
+    align-items: start;
     gap: clamp(2rem, 6vw, 6rem);
   }
   .sobre-mi__media {
     width: min(100%, 380px);
     justify-self: center;
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
   }
   .sobre-mi__media .arch {
     aspect-ratio: 4 / 5;
+  }
+  .sobre-mi__media :global(img) {
+    object-position: 56% 30%;
   }
   .sobre-mi__bio {
     color: var(--blue);
     max-width: 58ch;
     margin: 0 0 2.5rem;
+  }
+  .sub {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin: 2.5rem 0 1.25rem;
+  }
+  .sobre-mi__bio + .sub {
+    margin-top: 0;
   }
 
   .timeline {
@@ -70,7 +178,7 @@ const trayectoria = [
   }
   .timeline__item {
     position: relative;
-    padding: 0 0 1.75rem 1.75rem;
+    padding: 0 0 1.5rem 1.75rem;
   }
   .timeline__item:last-child {
     padding-bottom: 0;
@@ -79,25 +187,54 @@ const trayectoria = [
     content: '';
     position: absolute;
     left: -5px;
-    top: 0.45rem;
+    top: 0.4rem;
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: var(--bg);
+    background: var(--surface);
     border: 1px solid var(--navy);
   }
-  .timeline__label {
-    font-family: var(--font-sans);
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--navy);
-    margin: 0 0 0.3rem;
-  }
-  .timeline__text {
+  .timeline__item p {
     margin: 0;
+  }
+  .timeline__periodo {
+    font-size: 0.85rem;
+    font-weight: 600;
     color: var(--blue);
+  }
+  .timeline__item .timeline__titulo {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--navy);
+    margin: 0.15rem 0 0.2rem;
+  }
+  .timeline__lugar {
+    color: var(--blue);
+    font-size: 0.95rem;
+  }
+
+  .lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .lista li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .lista__main {
+    color: var(--navy);
+    font-weight: 500;
+  }
+  .lista__meta {
+    color: var(--blue);
+    font-size: 0.9rem;
   }
 
   @media (max-width: 899px) {
@@ -106,6 +243,7 @@ const trayectoria = [
     }
     .sobre-mi__media {
       width: min(100%, 320px);
+      position: static;
     }
   }
 </style>
