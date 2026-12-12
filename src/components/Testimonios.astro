@@ -1,0 +1,81 @@
+---
+const testimonios = [
+  { cita: '[TESTIMONIO DE EJEMPLO]', nombre: '[NOMBRE]' },
+  { cita: '[TESTIMONIO DE EJEMPLO]', nombre: '[NOMBRE]' },
+  { cita: '[TESTIMONIO DE EJEMPLO]', nombre: '[NOMBRE]' },
+];
+---
+
+<section id="testimonios" class="section" aria-labelledby="testimonios-titulo">
+  <div class="container">
+    <header class="section__head">
+      <p class="eyebrow">Testimonios</p>
+      <h2 id="testimonios-titulo" class="section__title">Lo que dicen mis pacientes</h2>
+    </header>
+
+    <ul class="testimonios">
+      {
+        testimonios.map((t) => (
+          <li class="card testimonio">
+            <figure>
+              <span class="testimonio__mark" aria-hidden="true">“</span>
+              <blockquote class="testimonio__quote">
+                <p>{t.cita}</p>
+              </blockquote>
+              <figcaption class="testimonio__name">{t.nombre}</figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .testimonios {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+  .testimonio figure {
+    margin: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .testimonio__mark {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    line-height: 0.6;
+    color: var(--decor);
+    height: 1.6rem;
+  }
+  .testimonio__quote {
+    margin: 0 0 1.5rem;
+    flex: 1;
+  }
+  .testimonio__quote p {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--navy);
+  }
+  .testimonio__name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--blue);
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 899px) {
+    .testimonios {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

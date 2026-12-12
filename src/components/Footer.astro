@@ -1,0 +1,89 @@
+---
+import Logo from './Logo.astro';
+import { navLinks, site, telUrl } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <Logo />
+      <p class="site-footer__esp">{site.especialidad}</p>
+    </div>
+
+    <nav aria-label="Pie de página">
+      <ul class="site-footer__links">
+        {
+          navLinks.map((l) => (
+            <li>
+              <a href={l.href}>{l.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <ul class="site-footer__contact">
+      <li><a href={telUrl}>{site.telefono}</a></li>
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+    </ul>
+  </div>
+
+  <div class="container site-footer__legal">
+    <p>© {site.anio} {site.nombre}. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+    /* deja espacio para el botón flotante de WhatsApp */
+    padding-bottom: calc(var(--fab-size) + 2rem);
+  }
+  .site-footer__inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .site-footer__esp {
+    margin: 1rem 0 0;
+    color: var(--blue);
+    font-size: 0.95rem;
+  }
+  .site-footer__links,
+  .site-footer__contact {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .site-footer a {
+    color: var(--blue);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .site-footer a:hover {
+    color: var(--navy);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .site-footer__legal {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .site-footer__legal p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--blue);
+  }
+
+  @media (max-width: 767px) {
+    .site-footer__inner {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

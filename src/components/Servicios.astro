@@ -1,0 +1,118 @@
+---
+// Iconos lineales propios (stroke = currentColor → --blue).
+const servicios = [
+  {
+    titulo: 'Tiroides',
+    descripcion: '[DESCRIPCIÓN]',
+    // Glándula en forma de mariposa
+    icono:
+      '<path d="M12 7v10"/><path d="M12 9c-1.5-3-6-3.5-6.5 1.5S7 19 10 18c1.3-.4 2-1.6 2-3"/><path d="M12 9c1.5-3 6-3.5 6.5 1.5S17 19 14 18c-1.3-.4-2-1.6-2-3"/>',
+  },
+  {
+    titulo: 'Diabetes',
+    descripcion: '[DESCRIPCIÓN]',
+    // Gota
+    icono: '<path d="M12 3.5s-6 6.6-6 10.9a6 6 0 0 0 12 0c0-4.3-6-10.9-6-10.9z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',
+  },
+  {
+    titulo: 'Metabolismo',
+    descripcion: '[DESCRIPCIÓN]',
+    // Ciclo
+    icono:
+      '<path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3"/><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.5 3.5v3.3h-3.3"/><path d="M6.5 20.5v-3.3h3.3"/><circle cx="12" cy="12" r="1.6"/>',
+  },
+  {
+    titulo: 'SOP',
+    subtitulo: 'Síndrome de ovario poliquístico',
+    descripcion: '[DESCRIPCIÓN]',
+    // Símbolo femenino con folículos
+    icono:
+      '<circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V21"/><path d="M9 18h6"/><circle cx="10.3" cy="8" r="1"/><circle cx="13.6" cy="9.6" r="1"/><circle cx="11.4" cy="11.2" r=".7"/>',
+  },
+  {
+    titulo: 'Obesidad',
+    descripcion: '[DESCRIPCIÓN]',
+    // Báscula
+    icono:
+      '<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M8 9.5a4 4 0 0 1 8 0"/><path d="M12 9.5l1.5-1.8"/>',
+  },
+];
+---
+
+<section id="servicios" class="section" aria-labelledby="servicios-titulo">
+  <div class="container">
+    <header class="section__head">
+      <p class="eyebrow">Servicios</p>
+      <h2 id="servicios-titulo" class="section__title">Áreas de atención</h2>
+    </header>
+
+    <ul class="servicios">
+      {
+        servicios.map((s) => (
+          <li class="card servicio">
+            <svg
+              class="servicio__icon"
+              viewBox="0 0 24 24"
+              width="40"
+              height="40"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              set:html={s.icono}
+            />
+            <h3 class="servicio__title">
+              {s.titulo}
+              {s.subtitulo && <span class="servicio__sub">{s.subtitulo}</span>}
+            </h3>
+            <p class="servicio__desc">{s.descripcion}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .servicios {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+  .servicio__icon {
+    color: var(--blue);
+    margin-bottom: 1.25rem;
+  }
+  .servicio__title {
+    font-size: 1.75rem;
+    margin: 0 0 0.6rem;
+  }
+  .servicio__sub {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--blue);
+    margin-top: 0.2rem;
+  }
+  .servicio__desc {
+    margin: 0;
+    color: var(--blue);
+  }
+
+  @media (max-width: 1023px) {
+    .servicios {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 639px) {
+    .servicios {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

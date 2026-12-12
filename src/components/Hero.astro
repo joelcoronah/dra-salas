@@ -1,0 +1,78 @@
+---
+import Photo from './Photo.astro';
+// Sustituir por la foto real (p. ej. ../assets/img/hero.jpg, retrato vertical 4:5).
+import fotoHero from '../assets/img/hero-placeholder.svg';
+import { site, whatsappUrl } from '../data/site';
+---
+
+<section id="inicio" class="hero" aria-labelledby="hero-titulo">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <p class="eyebrow">{site.especialidad}</p>
+      <h1 id="hero-titulo" class="hero__title">Dra. Valentina Salas</h1>
+      <p class="hero__lead">[TEXTO HERO]</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#contacto">Agendar cita</a>
+        <a class="btn btn--secondary" href={whatsappUrl} target="_blank" rel="noopener">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__media">
+      <div class="arch arch--hero">
+        <Photo
+          src={fotoHero}
+          widths={[360, 540, 720, 960]}
+          sizes="(min-width: 900px) 40vw, 85vw"
+          alt="Retrato de la Dra. Valentina Salas"
+          priority
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(2.5rem, 7vw, 6.5rem) clamp(3.5rem, 8vw, 7rem);
+  }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+  .hero__title {
+    font-size: clamp(2.9rem, 1.6rem + 5.2vw, 5.6rem);
+    line-height: 0.98;
+    margin: 0.75rem 0 1.5rem;
+  }
+  .hero__lead {
+    max-width: 34ch;
+    font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+    color: var(--blue);
+    margin: 0 0 2.25rem;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+  .hero__media {
+    justify-self: center;
+    width: min(100%, 440px);
+  }
+  .arch--hero {
+    aspect-ratio: 4 / 5;
+  }
+
+  @media (max-width: 899px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+    }
+    .hero__media {
+      width: min(100%, 360px);
+    }
+  }
+</style>

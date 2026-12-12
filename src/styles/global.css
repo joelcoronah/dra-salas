@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Dra. Valentina Salas · estilos globales
+   Paleta tomada del SVG del logo. Contraste AA verificado:
+   navy/bg 10.9:1 · navy/surface 10.2:1 · blue/bg 6.3:1 · blue/surface 5.9:1
+   --decor (#A0B2C3) es solo decorativo: nunca para texto.
+   ========================================================================== */
+
+:root {
+  --navy: #1d3a6d;
+  --blue: #416089;
+  --bg: #fbfcfe;
+  --surface: #f1f5fc;
+  --line: #c0d4e8;
+  --decor: #a0b2c3;
+  --hover: #14294f;
+
+  --font-serif: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --container: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --header-h: 76px;
+  --radius: 14px;
+  --fab-size: 56px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--navy);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+picture,
+svg,
+iframe {
+  max-width: 100%;
+}
+img {
+  display: block;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--navy);
+}
+
+/* Foco visible y consistente */
+:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+main:focus {
+  outline: none;
+}
+
+/* Saltar al contenido */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  z-index: 100;
+  padding: 0.7rem 1.1rem;
+  background: var(--navy);
+  color: var(--bg);
+  font-weight: 600;
+  border-radius: 0 0 8px 8px;
+  text-decoration: none;
+  transform: translateY(-110%);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
+  color: var(--bg);
+}
+
+/* Layout */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+.section--alt {
+  background: var(--surface);
+}
+.section__head {
+  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+  max-width: 40rem;
+}
+.section__title {
+  font-size: clamp(2.3rem, 1.6rem + 2.6vw, 3.6rem);
+  margin: 0.4rem 0 1.25rem;
+}
+.section__head .section__title {
+  margin-bottom: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+/* Arco: arriba redondeado, abajo recto */
+.arch {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+  background: var(--surface);
+}
+.arch--on-surface {
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.arch picture,
+.arch img {
+  width: 100%;
+  height: 100%;
+}
+.arch img {
+  object-fit: cover;
+}
+.arch-soft {
+  border-radius: var(--radius);
+}
+
+/* Cards */
+.card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.8rem 1.8rem;
+  border: 1px solid var(--navy);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.btn--primary {
+  background: var(--navy);
+  color: var(--bg);
+}
+.btn--primary:hover {
+  background: var(--hover);
+  border-color: var(--hover);
+  color: var(--bg);
+}
+.btn--secondary {
+  background: transparent;
+  color: var(--navy);
+}
+.btn--secondary:hover {
+  background: var(--surface);
+  color: var(--navy);
+}
+
+@media (max-width: 380px) {
+  .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

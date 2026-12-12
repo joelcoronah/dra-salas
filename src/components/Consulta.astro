@@ -1,0 +1,92 @@
+---
+import { site } from '../data/site';
+
+const modalidades = [
+  {
+    id: 'presencial',
+    titulo: 'Presencial',
+    detalle: site.direccion,
+    pasos: ['[PASOS]', '[PASOS]', '[PASOS]'],
+  },
+  {
+    id: 'online',
+    titulo: 'Online',
+    detalle: 'Por videollamada, desde donde estés.',
+    pasos: ['[PASOS]', '[PASOS]', '[PASOS]'],
+  },
+];
+---
+
+<section id="consulta" class="section section--alt" aria-labelledby="consulta-titulo">
+  <div class="container">
+    <header class="section__head">
+      <p class="eyebrow">Consulta</p>
+      <h2 id="consulta-titulo" class="section__title">Cómo es la consulta</h2>
+    </header>
+
+    <div class="consulta">
+      {
+        modalidades.map((m) => (
+          <article class="card modalidad" aria-labelledby={`modalidad-${m.id}`}>
+            <h3 id={`modalidad-${m.id}`} class="modalidad__title">{m.titulo}</h3>
+            <p class="modalidad__detalle">{m.detalle}</p>
+            <ol class="pasos">
+              {m.pasos.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ol>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .consulta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2rem);
+  }
+  .modalidad {
+    padding: clamp(1.75rem, 3vw, 2.75rem);
+  }
+  .modalidad__title {
+    font-size: 2.1rem;
+    margin: 0 0 0.4rem;
+  }
+  .modalidad__detalle {
+    color: var(--blue);
+    margin: 0 0 1.75rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .pasos {
+    list-style: none;
+    counter-reset: paso;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .pasos li {
+    counter-increment: paso;
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    align-items: baseline;
+    color: var(--blue);
+  }
+  .pasos li::before {
+    content: counter(paso, decimal-leading-zero);
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--navy);
+  }
+
+  @media (max-width: 767px) {
+    .consulta {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

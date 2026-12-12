@@ -1,0 +1,100 @@
+---
+import { mapsUrl, site, telUrl } from '../data/site';
+---
+
+<section id="contacto" class="section section--alt" aria-labelledby="contacto-titulo">
+  <div class="container contacto">
+    <div class="contacto__info">
+      <p class="eyebrow">Contacto</p>
+      <h2 id="contacto-titulo" class="section__title">Agenda tu cita</h2>
+
+      <dl class="datos">
+        <div class="datos__row">
+          <dt>Horario</dt>
+          <dd>{site.horario}</dd>
+        </div>
+        <div class="datos__row">
+          <dt>Dirección</dt>
+          <dd><address>{site.direccion}</address></dd>
+        </div>
+        <div class="datos__row">
+          <dt>Teléfono</dt>
+          <dd><a href={telUrl}>{site.telefono}</a></dd>
+        </div>
+        <div class="datos__row">
+          <dt>Correo</dt>
+          <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="contacto__map arch-soft">
+      <iframe
+        src={mapsUrl}
+        title="Ubicación del consultorio"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacto {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .datos {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .datos__row {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .datos dt {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    padding-top: 0.15rem;
+  }
+  .datos dd {
+    margin: 0;
+    color: var(--blue);
+    overflow-wrap: anywhere;
+  }
+  .datos address {
+    font-style: normal;
+  }
+  .contacto__map {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    aspect-ratio: 4 / 3;
+  }
+  .contacto__map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (max-width: 899px) {
+    .contacto {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 420px) {
+    .datos__row {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>
