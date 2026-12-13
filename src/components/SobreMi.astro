@@ -38,12 +38,15 @@ const experiencia = [
   { lugar: 'Centro de Especialidades Quirúrgicas Guacara', cargo: 'Emergencias', periodo: '2023 – 2024' },
 ];
 
-const investigacion = [
+const conferencias = [
   {
     anio: '2026',
     titulo: 'Afección ósea del hiperparatiroidismo',
-    evento: 'Conferencista · I Jornada Músculo Esquelética de la Sociedad Venezolana de Endocrinología y Metabolismo',
+    evento: 'I Jornada Músculo Esquelética de la Sociedad Venezolana de Endocrinología y Metabolismo',
   },
+];
+
+const investigacion = [
   {
     anio: '2026',
     titulo: 'Obesidad y actividad física en residentes de postgrado',
@@ -75,7 +78,7 @@ const investigacion = [
           src={fotoSobreMi}
           widths={[400, 560, 800, 1120]}
           sizes="(min-width: 900px) 560px, (min-width: 480px) 440px, 92vw"
-          alt="La Dra. Valentina Salas en su escritorio del consultorio, junto a un modelo de glándula tiroides"
+          alt="La Dra. Valentina Salas Abreu en su escritorio del consultorio, junto a un modelo de glándula tiroides"
         />
       </div>
     </div>
@@ -124,6 +127,20 @@ const investigacion = [
               <span class="lista__main">{i.titulo}</span>
               <span class="lista__meta">
                 {i.evento} · {i.anio}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h3 class="sub">Conferencias</h3>
+      <ul class="lista">
+        {
+          conferencias.map((c) => (
+            <li>
+              <span class="lista__main">{c.titulo}</span>
+              <span class="lista__meta">
+                Conferencista · {c.evento} · {c.anio}
               </span>
             </li>
           ))

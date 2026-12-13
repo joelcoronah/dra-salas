@@ -8,18 +8,18 @@ export const logo = {
   icono: "/brand/logo-valentina-salas-icono.svg",
   png: "/brand/logo-transparente-2000.png",
   og: "/brand/logo-instagram-1080.png",
-  alt: "Dra. Valentina Salas · Medicina Interna · Endocrinología y Metabolismo",
+  alt: "Dra. Valentina Salas Abreu · Medicina Interna · Endocrinología y Metabolismo",
   // Proporciones reales de los viewBox de los SVG.
   completoSize: { width: 779, height: 730 },
   iconoSize: { width: 462, height: 525 },
 };
 
 export const site = {
-  nombre: "Dra. Valentina Salas",
+  nombre: "Dra. Valentina Salas Abreu",
   especialidad: "Medicina Interna · Endocrinología y Metabolismo",
-  title: "Dra. Valentina Salas | Endocrinología y Medicina Interna",
+  title: "Dra. Valentina Salas Abreu | Endocrinología y Medicina Interna",
   description:
-    "Dra. Valentina Salas, médico internista y especialista en endocrinología y metabolismo en Valencia, Carabobo. Consulta presencial y online para tiroides, diabetes, metabolismo, SOMP y obesidad.",
+    "Dra. Valentina Salas Abreu, médico internista y especialista en endocrinología y metabolismo en Valencia, Carabobo. Consulta presencial y online para tiroides, diabetes, metabolismo, SOMP, obesidad, menopausia y osteoporosis.",
   url: "[URL]",
   /** Formato visible. */
   telefono: "0426-4310551",
@@ -47,5 +47,6 @@ export const navLinks = [
   { href: "#servicios", label: "Servicios" },
   { href: "#consulta", label: "Consulta" },
   // Testimonios oculto por ahora: { href: '#testimonios', label: 'Testimonios' },
+  { href: "#galeria", label: "Galería" },
   { href: "#contacto", label: "Contacto" },
 ];

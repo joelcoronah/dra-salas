@@ -1,0 +1,197 @@
+---
+import type { ImageMetadata } from 'astro';
+import Photo from './Photo.astro';
+import f01 from '../assets/img/galeria/congreso-01.jpg';
+import f02 from '../assets/img/galeria/congreso-02.jpg';
+import f03 from '../assets/img/galeria/congreso-03.jpg';
+import f04 from '../assets/img/galeria/congreso-04.jpg';
+import f05 from '../assets/img/galeria/congreso-05.jpg';
+import f06 from '../assets/img/galeria/congreso-06.jpg';
+import f07 from '../assets/img/galeria/congreso-07.jpg';
+import f08 from '../assets/img/galeria/congreso-08.jpg';
+import f09 from '../assets/img/galeria/congreso-09.jpg';
+import f10 from '../assets/img/galeria/congreso-10.jpg';
+import f11 from '../assets/img/galeria/congreso-11.jpg';
+
+interface Foto {
+  src: ImageMetadata;
+  alt: string;
+  pie: string;
+  ancha?: boolean;
+  posicion?: string;
+}
+
+const fotos: Foto[] = [
+  {
+    src: f01,
+    alt: 'La Dra. Valentina Salas Abreu junto a la pantalla de los cursos pre-congreso del XXV Congreso Venezolano de Endocrinología y Metabolismo',
+    pie: 'XXV Congreso Venezolano de Endocrinología y Metabolismo · 2024',
+  },
+  {
+    src: f02,
+    alt: 'La doctora junto a la pantalla de su e-póster sobre índices antropométricos y riesgo cardiovascular',
+    pie: 'E-póster · XXIX Congreso Venezolano de Medicina Interna · 2024',
+  },
+  {
+    src: f03,
+    alt: 'La doctora junto a las letras de la Sociedad Venezolana de Medicina Interna',
+    pie: 'Sociedad Venezolana de Medicina Interna',
+    posicion: '70% 50%',
+  },
+  {
+    src: f04,
+    alt: 'La doctora junto a la pantalla de programación del XXVI Congreso Venezolano de Endocrinología y Metabolismo',
+    pie: 'XXVI Congreso Venezolano de Endocrinología y Metabolismo · 2025',
+  },
+  {
+    src: f05,
+    alt: 'La doctora en el podio presentando una ponencia sobre ultrasonido tiroideo',
+    pie: 'Ponencia sobre ultrasonido tiroideo',
+  },
+  {
+    src: f06,
+    alt: 'La doctora junto al podio, con la pantalla del Congreso Venezolano de Endocrinología y Metabolismo al fondo',
+    pie: 'Congreso Venezolano de Endocrinología y Metabolismo',
+  },
+  {
+    src: f07,
+    alt: 'La doctora en el podio presentando su trabajo sobre obesidad y actividad física en residentes de postgrado',
+    pie: 'Obesidad y actividad física en residentes · XXVII Congreso · 2026',
+    posicion: '35% 50%',
+  },
+  {
+    src: f08,
+    alt: 'La doctora frente al fondo del XXVII Congreso Venezolano de Endocrinología y Metabolismo',
+    pie: 'XXVII Congreso Venezolano de Endocrinología y Metabolismo · 2026',
+  },
+  {
+    src: f09,
+    alt: 'La doctora dando su conferencia en la Primera Jornada Músculo Esquelética',
+    pie: 'Conferencista · I Jornada Músculo Esquelética · 2026',
+  },
+  {
+    src: f10,
+    alt: 'Foto de grupo de la doctora con colegas en la Primera Jornada Músculo Esquelética',
+    pie: 'Con colegas en la I Jornada Músculo Esquelética · 2026',
+  },
+  {
+    src: f11,
+    alt: 'La doctora en el podio presentando la diapositiva de resultados de su investigación',
+    pie: 'Presentando resultados de investigación',
+    ancha: true,
+  },
+];
+---
+
+<section id="galeria" class="section" aria-labelledby="galeria-titulo">
+  <div class="container">
+    <header class="section__head">
+      <p class="eyebrow">Galería</p>
+      <h2 id="galeria-titulo" class="section__title">Congresos y jornadas</h2>
+    </header>
+
+    <ul class="galeria">
+      {
+        fotos.map((f) => (
+          <li class:list={['galeria__item', { 'galeria__item--ancha': f.ancha }]}>
+            <figure>
+              <div class="galeria__media" style={f.posicion ? `--pos: ${f.posicion}` : undefined}>
+                <Photo
+                  src={f.src}
+                  widths={f.ancha ? [480, 720, 960, 1280] : [280, 400, 560, 800]}
+                  sizes={
+                    f.ancha
+                      ? '(min-width: 1100px) 560px, (min-width: 640px) 62vw, 92vw'
+                      : '(min-width: 1100px) 280px, (min-width: 640px) 31vw, 46vw'
+                  }
+                  alt={f.alt}
+                />
+              </div>
+              <figcaption>{f.pie}</figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .galeria {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem) clamp(0.75rem, 2vw, 1.5rem);
+  }
+  .galeria__item--ancha {
+    grid-column: span 2;
+  }
+  figure {
+    margin: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .galeria__media {
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  /* La foto horizontal ocupa dos columnas y toma el alto de la fila. */
+  .galeria__item--ancha .galeria__media {
+    aspect-ratio: auto;
+    flex: 1;
+    min-height: 0;
+  }
+  .galeria__media :global(picture) {
+    display: block;
+    height: 100%;
+  }
+  .galeria__media :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--pos, 50% 50%);
+    transition: transform 0.6s cubic-bezier(0.25, 0.6, 0.35, 1);
+  }
+  .galeria__item:hover .galeria__media :global(img) {
+    transform: scale(1.03);
+  }
+  figcaption {
+    margin-top: 0.7rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--blue);
+    min-height: 2.9em;
+  }
+
+  @media (max-width: 1099px) {
+    .galeria {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 639px) {
+    .galeria {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /* Sola en su fila: necesita su propia proporción. */
+    .galeria__item--ancha .galeria__media {
+      aspect-ratio: 4 / 3;
+      flex: none;
+    }
+    figcaption {
+      font-size: 0.8rem;
+      min-height: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .galeria__media :global(img) {
+      transition: none;
+    }
+  }
+</style>
