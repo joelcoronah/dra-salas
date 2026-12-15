@@ -9,7 +9,8 @@ export const logo = {
   png: "/brand/logo-transparente-2000.png",
   og: "/brand/logo-instagram-1080.png",
   alt: "Dra. Valentina Salas Abreu · Medicina Interna · Endocrinología y Metabolismo",
-  // Proporciones reales de los viewBox de los SVG.
+  /** Alt corto para el logo del header (el texto visible es aria-hidden). */
+  altCorto: "Dra. Valentina Salas Abreu",  // Proporciones reales de los viewBox de los SVG.
   completoSize: { width: 779, height: 730 },
   iconoSize: { width: 462, height: 525 },
 };
@@ -17,10 +18,20 @@ export const logo = {
 export const site = {
   nombre: "Dra. Valentina Salas Abreu",
   especialidad: "Medicina Interna · Endocrinología y Metabolismo",
-  title: "Dra. Valentina Salas Abreu | Endocrinología y Medicina Interna",
+  /** ≤ 60 caracteres. */
+  title: "Endocrinóloga en Valencia, Carabobo | Dra. Valentina Salas",
+  /** 140–160 caracteres. */
   description:
-    "Dra. Valentina Salas Abreu, médico internista y especialista en endocrinología y metabolismo en Valencia, Carabobo. Consulta presencial y online para tiroides, diabetes, metabolismo, SOMP, obesidad, menopausia y osteoporosis.",
-  url: "[URL]",
+    "Dra. Valentina Salas Abreu, endocrinóloga e internista en Valencia, Carabobo. Consulta presencial y online: tiroides, diabetes, obesidad y metabolismo.",
+  /** Dominio de producción, sin barra final. */
+  url: "https://dra.salasendocrino.com",
+  /** Imagen Open Graph 1200x630 (generada con scripts/generate-seo-assets.mjs). */
+  ogImage: {
+    src: "/og/og-dra-valentina-salas.jpg",
+    width: 1200,
+    height: 630,
+    alt: "Logo de la Dra. Valentina Salas Abreu, Medicina Interna · Endocrinología y Metabolismo, junto a su retrato",
+  },
   /** Formato visible. */
   telefono: "0426-4310551",
   /** Formato internacional sin "+" ni espacios (WhatsApp, tel:). */
@@ -33,6 +44,9 @@ export const site = {
   horario: "Lunes a viernes, de 8:00 a. m. a 5:00 p. m.",
   /** Formato schema.org para el JSON-LD. */
   horarioSchema: "Mo-Fr 08:00-17:00",
+  // TODO [DIRECCIÓN EXACTA / COORDENADAS / CÓDIGO POSTAL]: solo se conoce "Valencia, Carabobo".
+  // Cuando existan, añadir aquí (calle, urbanización, consultorio, lat/lng, código postal)
+  // y usarlos en el JSON-LD (streetAddress, postalCode, geo) y en el mapa de Contacto.astro.
   anio: "2026",
 };
 

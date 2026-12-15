@@ -1,36 +1,112 @@
 ---
 import '../styles/global.css';
-import { instagramUrl, logo, site } from '../data/site';
+// Fuentes autoalojadas (solo subconjunto latino; misma tipografía que antes en Google Fonts).
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/manrope/latin-500.css';
+import '@fontsource/manrope/latin-600.css';
+// Precarga de las dos fuentes que pinta el primer pantallazo (H1 serif y texto base).
+import serif600 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2?url';
+import sans400 from '@fontsource/manrope/files/manrope-latin-400-normal.woff2?url';
+import { instagramUrl, site } from '../data/site';
 
-const canonical = site.url;
-const ogImage = `${site.url}${logo.og}`;
+interface Props {
+  title?: string;
+  description?: string;
+  /** Ruta (p. ej. "/og/imagen.jpg") o URL absoluta de la imagen Open Graph. */
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  /** Ruta o URL canónica. Por defecto, la ruta actual sobre Astro.site. */
+  canonical?: string;
+}
 
+const {
+  title = site.title,
+  description = site.description,
+  image = site.ogImage.src,
+  imageAlt = site.ogImage.alt,
+  imageWidth = site.ogImage.width,
+  imageHeight = site.ogImage.height,
+  canonical: canonicalProp,
+} = Astro.props;
+
+// Astro.site viene de astro.config.mjs; site.url es el respaldo.
+const siteBase = Astro.site ?? new URL(site.url);
+const canonical = new URL(canonicalProp ?? Astro.url.pathname, siteBase).href;
+const ogImage = new URL(image, siteBase).href;
+const homeUrl = new URL('/', siteBase).href;
+const imageType = /\.png$/i.test(image) ? 'image/png' : 'image/jpeg';
+
+// Mismos 7 servicios que src/components/Servicios.astro.
+const servicios = [
+  'Tiroides',
+  'Diabetes',
+  'Metabolismo',
+  'SOMP (síndrome ovárico metabólico poliendocrino)',
+  'Obesidad',
+  'Menopausia',
+  'Osteoporosis',
+];
+
+// Solo datos reales de src/data/site.ts.
+// TODO [DIRECCIÓN EXACTA / COORDENADAS / CÓDIGO POSTAL]: añadir streetAddress, postalCode y geo
+// cuando se conozcan. No incluir priceRange, aggregateRating ni reseñas sin datos reales.
+const physicianId = `${homeUrl}#medico`;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Physician',
-  name: site.nombre,
-  description: site.description,
-  medicalSpecialty: 'Endocrine',
-  image: ogImage,
-  url: site.url,
-  telephone: `+${site.telefonoIntl}`,
-  email: site.email,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: site.ciudad,
-    addressRegion: site.estado,
-    addressCountry: 'VE',
-  },
-  openingHours: site.horarioSchema,
-  sameAs: [instagramUrl],
-  availableService: [
+  '@graph': [
     {
-      '@type': 'MedicalProcedure',
-      name: 'Consulta presencial de endocrinología y medicina interna',
+      '@type': 'Physician',
+      '@id': physicianId,
+      name: site.nombre,
+      description: site.description,
+      url: homeUrl,
+      image: ogImage,
+      logo: new URL('/icon-512.png', siteBase).href,
+      telephone: `+${site.telefonoIntl}`,
+      email: site.email,
+      medicalSpecialty: 'https://schema.org/Endocrine',
+      knowsAbout: servicios,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: site.ciudad,
+        addressRegion: site.estado,
+        addressCountry: 'VE',
+      },
+      areaServed: [
+        { '@type': 'City', name: site.ciudad },
+        { '@type': 'State', name: site.estado },
+      ],
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+          opens: '08:00',
+          closes: '17:00',
+        },
+      ],
+      sameAs: [instagramUrl],
+      availableService: [
+        {
+          '@type': 'MedicalProcedure',
+          name: 'Consulta presencial de endocrinología y medicina interna',
+        },
+        {
+          '@type': 'MedicalProcedure',
+          name: 'Consulta online por videollamada',
+        },
+      ],
     },
     {
-      '@type': 'MedicalProcedure',
-      name: 'Consulta online por videollamada',
+      '@type': 'WebSite',
+      '@id': `${homeUrl}#sitio`,
+      url: homeUrl,
+      name: site.nombre,
+      inLanguage: 'es-VE',
+      publisher: { '@id': physicianId },
     },
   ],
 };
@@ -41,34 +117,38 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{site.title}</title>
-    <meta name="description" content={site.description} />
+    <meta name="google-site-verification" content="7YXTCEPsT0rlvXdUn9D8lRnuVnUQN8UMW4NkIC9pgqk" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#FBFCFE" />
+
+    <link rel="preload" href={serif600} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sans400} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_VE" />
-    <meta property="og:title" content={site.title} />
-    <meta property="og:description" content={site.description} />
+    <meta property="og:site_name" content={site.nombre} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1080" />
-    <meta property="og:image:height" content="1080" />
-    <meta property="og:image:alt" content={logo.alt} />
+    <meta property="og:image:type" content={imageType} />
+    <meta property="og:image:width" content={String(imageWidth)} />
+    <meta property="og:image:height" content={String(imageHeight)} />
+    <meta property="og:image:alt" content={imageAlt} />
 
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={site.title} />
-    <meta name="twitter:description" content={site.description} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap"
-    />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>

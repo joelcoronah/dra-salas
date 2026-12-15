@@ -22,7 +22,7 @@ const fullH = Math.round((fullW * logo.completoSize.height) / logo.completoSize.
 {
   variant === 'header' ? (
     <span class="logo logo--header">
-      <img class="logo__icon" src={logo.icono} alt={logo.alt} width={iconW} height={iconH} decoding="async" />
+      <img class="logo__icon" src={logo.icono} alt={logo.altCorto} width={iconW} height={iconH} decoding="async" />
       <span class="logo__words" aria-hidden="true">
         <span class="logo__name">{site.nombre}</span>
         <span class="logo__sub">Endocrinología y Metabolismo</span>
@@ -30,8 +30,8 @@ const fullH = Math.round((fullW * logo.completoSize.height) / logo.completoSize.
     </span>
   ) : variant === 'footer' ? (
     <span class="logo logo--footer">
-      <img class="logo__icon" src={logo.icono} alt={logo.alt} width={iconW} height={iconH} loading="lazy" decoding="async" />
-      <span class="logo__name" aria-hidden="true">{site.nombre}</span>
+      <img class="logo__icon" src={logo.icono} alt="" width={iconW} height={iconH} loading="lazy" decoding="async" />
+      <span class="logo__name">{site.nombre}</span>
     </span>
   ) : (
     <img

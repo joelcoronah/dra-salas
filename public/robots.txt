@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dra.salasendocrino.com/sitemap-index.xml

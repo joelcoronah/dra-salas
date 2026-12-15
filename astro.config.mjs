@@ -1,8 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
-// TODO [URL]: sustituir por el dominio final (se usa para canonical y Open Graph).
+// Dominio de producción: se usa para canonical, Open Graph, JSON-LD y sitemap.
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://dra.salasendocrino.com',
   output: 'static',
+  integrations: [sitemap()],
 });
