@@ -17,9 +17,14 @@ export const logo = {
 
 export const site = {
   nombre: "Dra. Valentina Salas Abreu",
+  /** Variantes con las que la buscan (JSON-LD alternateName). */
+  nombresAlternativos: ["Dra. Salas", "Dra. Salas Abreu", "Valentina Salas Abreu", "Dra. Valentina Salas"],
+  nombrePila: "Valentina",
+  apellidos: "Salas Abreu",
+  cargo: "Médica internista y endocrinóloga",
   especialidad: "Medicina Interna · Endocrinología y Metabolismo",
   /** ≤ 60 caracteres. */
-  title: "Endocrinóloga en Valencia, Carabobo | Dra. Valentina Salas",
+  title: "Dra. Valentina Salas Abreu | Endocrinóloga en Valencia",
   /** 140–160 caracteres. */
   description:
     "Dra. Valentina Salas Abreu, endocrinóloga e internista en Valencia, Carabobo. Consulta presencial y online: tiroides, diabetes, obesidad y metabolismo.",
@@ -48,7 +53,24 @@ export const site = {
   // Cuando existan, añadir aquí (calle, urbanización, consultorio, lat/lng, código postal)
   // y usarlos en el JSON-LD (streetAddress, postalCode, geo) y en el mapa de Contacto.astro.
   anio: "2026",
+  /**
+   * Otros perfiles oficiales para sameAs del JSON-LD (URLs absolutas). Instagram ya se incluye aparte.
+   * TODO [PERFILES]: añadir la ficha de Google Business Profile, Doctoralia y la página de la clínica
+   * cuando existan y estén verificadas.
+   */
+  perfiles: [] as string[],
 };
+
+/** Áreas de atención (mismas 7 de src/components/Servicios.astro). Se usan en JSON-LD, FAQ y llms.txt. */
+export const areasDeAtencion = [
+  "Tiroides",
+  "Diabetes",
+  "Metabolismo",
+  "SOMP (síndrome ovárico metabólico poliendocrino)",
+  "Obesidad",
+  "Menopausia",
+  "Osteoporosis",
+];
 
 export const whatsappUrl = `https://wa.me/${site.telefonoIntl}?text=Hola%2C%20quiero%20agendar%20una%20cita`;
 export const whatsappOnlineUrl = `https://wa.me/${site.telefonoIntl}?text=Hola%2C%20quiero%20agendar%20una%20consulta%20online`;
@@ -62,5 +84,6 @@ export const navLinks = [
   { href: "#consulta", label: "Consulta" },
   // Testimonios oculto por ahora: { href: '#testimonios', label: 'Testimonios' },
   { href: "#galeria", label: "Galería" },
+  { href: "#preguntas-frecuentes", label: "Preguntas" },
   { href: "#contacto", label: "Contacto" },
 ];

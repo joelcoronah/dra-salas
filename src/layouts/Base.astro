@@ -9,7 +9,8 @@ import '@fontsource/manrope/latin-600.css';
 // Precarga de las dos fuentes que pinta el primer pantallazo (H1 serif y texto base).
 import serif600 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2?url';
 import sans400 from '@fontsource/manrope/files/manrope-latin-400-normal.woff2?url';
-import { instagramUrl, site } from '../data/site';
+import { areasDeAtencion, instagramUrl, site } from '../data/site';
+import { preguntas } from '../data/preguntas';
 
 interface Props {
   title?: string;
@@ -40,28 +41,51 @@ const ogImage = new URL(image, siteBase).href;
 const homeUrl = new URL('/', siteBase).href;
 const imageType = /\.png$/i.test(image) ? 'image/png' : 'image/jpeg';
 
-// Mismos 7 servicios que src/components/Servicios.astro.
-const servicios = [
-  'Tiroides',
-  'Diabetes',
-  'Metabolismo',
-  'SOMP (síndrome ovárico metabólico poliendocrino)',
-  'Obesidad',
-  'Menopausia',
-  'Osteoporosis',
-];
-
-// Solo datos reales de src/data/site.ts.
+// Solo datos reales de src/data/site.ts, src/data/preguntas.ts y SobreMi.astro.
 // TODO [DIRECCIÓN EXACTA / COORDENADAS / CÓDIGO POSTAL]: añadir streetAddress, postalCode y geo
 // cuando se conozcan. No incluir priceRange, aggregateRating ni reseñas sin datos reales.
+// TODO [memberOf]: añadir sociedades científicas (p. ej. Sociedad Venezolana de Endocrinología y
+// Metabolismo) solo si se confirma la membresía; hoy el sitio solo recoge ponencias en sus eventos.
+//
+// Entidades:
+// - Person (#persona): la doctora como persona (nombre, variantes, formación, cargo).
+// - Physician (#medico): su consulta, que en schema.org es una organización médica
+//   (horario, dirección, especialidad). Se enlazan con worksFor / employee.
+// - medicalSpecialty: schema.org no tiene un valor para Medicina Interna en MedicalSpecialty,
+//   así que solo va Endocrine; la medicina interna queda en jobTitle y knowsAbout.
 const physicianId = `${homeUrl}#medico`;
+const personId = `${homeUrl}#persona`;
+const sameAs = [instagramUrl, ...site.perfiles];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
+      '@type': 'Person',
+      '@id': personId,
+      name: site.nombre,
+      alternateName: site.nombresAlternativos,
+      givenName: site.nombrePila,
+      familyName: site.apellidos,
+      honorificPrefix: 'Dra.',
+      jobTitle: site.cargo,
+      description: site.description,
+      url: homeUrl,
+      image: ogImage,
+      // Instituciones de formación tal como aparecen en SobreMi.astro.
+      alumniOf: [
+        { '@type': 'CollegeOrUniversity', name: 'Universidad de Carabobo' },
+        { '@type': 'Hospital', name: 'Ciudad Hospitalaria Dr. Enrique Tejera' },
+        { '@type': 'Hospital', name: 'Hospital Universitario Dr. Ángel Larralde' },
+      ],
+      knowsAbout: ['Medicina Interna', 'Endocrinología y Metabolismo', ...areasDeAtencion],
+      worksFor: { '@id': physicianId },
+      sameAs,
+    },
+    {
       '@type': 'Physician',
       '@id': physicianId,
       name: site.nombre,
+      alternateName: site.nombresAlternativos,
       description: site.description,
       url: homeUrl,
       image: ogImage,
@@ -69,7 +93,8 @@ const jsonLd = {
       telephone: `+${site.telefonoIntl}`,
       email: site.email,
       medicalSpecialty: 'https://schema.org/Endocrine',
-      knowsAbout: servicios,
+      knowsAbout: areasDeAtencion,
+      employee: { '@id': personId },
       address: {
         '@type': 'PostalAddress',
         addressLocality: site.ciudad,
@@ -88,7 +113,7 @@ const jsonLd = {
           closes: '17:00',
         },
       ],
-      sameAs: [instagramUrl],
+      sameAs,
       availableService: [
         {
           '@type': 'MedicalProcedure',
@@ -105,8 +130,23 @@ const jsonLd = {
       '@id': `${homeUrl}#sitio`,
       url: homeUrl,
       name: site.nombre,
+      alternateName: site.nombresAlternativos,
       inLanguage: 'es-VE',
       publisher: { '@id': physicianId },
+      about: { '@id': personId },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${homeUrl}#preguntas-frecuentes`,
+      url: `${homeUrl}#preguntas-frecuentes`,
+      inLanguage: 'es-VE',
+      isPartOf: { '@id': `${homeUrl}#sitio` },
+      about: { '@id': personId },
+      mainEntity: preguntas.map((p) => ({
+        '@type': 'Question',
+        name: p.pregunta,
+        acceptedAnswer: { '@type': 'Answer', text: p.respuesta },
+      })),
     },
   ],
 };

@@ -1,4 +1,18 @@
+# Sitio oficial de la Dra. Valentina Salas Abreu, endocrinóloga e internista en Valencia, Carabobo.
+# Rastreo permitido para todos los buscadores y asistentes de IA.
+# Resumen para modelos de IA: https://dra.salasendocrino.com/llms.txt
+
 User-agent: *
+Allow: /
+
+# Rastreadores de IA permitidos de forma explícita (mismas reglas que "*").
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
 Allow: /
 
 Sitemap: https://dra.salasendocrino.com/sitemap-index.xml
