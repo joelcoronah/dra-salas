@@ -19,7 +19,7 @@ const horario = site.horario.charAt(0).toLowerCase() + site.horario.slice(1);
 export const preguntas: Pregunta[] = [
   {
     pregunta: `¿Quién es la ${site.nombre}?`,
-    respuesta: `La ${site.nombre} es médica internista y endocrinóloga en ${site.ciudad}, ${site.estado} (Venezuela). Es médico cirujano y especialista en Medicina Interna por la Universidad de Carabobo, y se formó en Endocrinología y Metabolismo en la Universidad de Carabobo y la Ciudad Hospitalaria Dr. Enrique Tejera.`,
+    respuesta: `La ${site.nombre} es médico internista y endocrinóloga en ${site.ciudad}, ${site.estado} (Venezuela). Es médico cirujano y especialista en Medicina Interna por la Universidad de Carabobo, y se formó en Endocrinología y Metabolismo en la Universidad de Carabobo y la Ciudad Hospitalaria Dr. Enrique Tejera.`,
   },
   {
     pregunta: "¿Qué trata una endocrinóloga?",

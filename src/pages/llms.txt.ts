@@ -13,7 +13,7 @@ export const GET: APIRoute = ({ site: astroSite }) => {
 
   const texto = `# ${site.nombre}
 
-> ${site.nombre} es médica internista y endocrinóloga en ${site.ciudad}, ${site.estado} (Venezuela). Atiende en consulta presencial en ${site.ciudad} y en consulta online por videollamada. Sitio oficial: ${site.url}
+> ${site.nombre} es médico internista y endocrinóloga en ${site.ciudad}, ${site.estado} (Venezuela). Atiende en consulta presencial en ${site.ciudad} y en consulta online por videollamada. Sitio oficial: ${site.url}
 
 También conocida como: ${site.nombresAlternativos.join(', ')}.
 

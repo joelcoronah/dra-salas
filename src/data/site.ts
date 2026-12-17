@@ -21,7 +21,7 @@ export const site = {
   nombresAlternativos: ["Dra. Salas", "Dra. Salas Abreu", "Valentina Salas Abreu", "Dra. Valentina Salas"],
   nombrePila: "Valentina",
   apellidos: "Salas Abreu",
-  cargo: "Médica internista y endocrinóloga",
+  cargo: "Médico internista y endocrinóloga",
   especialidad: "Medicina Interna · Endocrinología y Metabolismo",
   /** ≤ 60 caracteres. */
   title: "Dra. Valentina Salas Abreu | Endocrinóloga en Valencia",
