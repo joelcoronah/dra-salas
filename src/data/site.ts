@@ -52,7 +52,7 @@ export const site = {
   // TODO [DIRECCIÓN EXACTA / COORDENADAS / CÓDIGO POSTAL]: solo se conoce "Valencia, Carabobo".
   // Cuando existan, añadir aquí (calle, urbanización, consultorio, lat/lng, código postal)
   // y usarlos en el JSON-LD (streetAddress, postalCode, geo) y en el mapa de Contacto.astro.
-  anio: "2026",
+  anio: "2027",
   /**
    * Otros perfiles oficiales para sameAs del JSON-LD (URLs absolutas). Instagram ya se incluye aparte.
    * TODO [PERFILES]: añadir la ficha de Google Business Profile, Doctoralia y la página de la clínica
